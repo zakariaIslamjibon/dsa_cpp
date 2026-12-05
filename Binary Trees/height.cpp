@@ -58,6 +58,18 @@ Node* buildTree(vector<int> preorder)
 
     return leftCount+rightCount+1;
  }
+
+ int nodeSum(Node* root)
+ {
+    if (root == NULL)
+    {
+        return 0;
+    }
+
+    int leftSum = nodeSum(root->left);
+    int rightSum = nodeSum(root->right);
+    return leftSum+rightSum+root->data;
+ }
     
 
 int main()
@@ -68,6 +80,7 @@ int main()
 
     cout << "height : " << height(root) << endl;
     cout << "count  : " << count(root) << endl;
+    cout << "Node SUM : " << nodeSum(root) << endl;
 
  
     return 0;

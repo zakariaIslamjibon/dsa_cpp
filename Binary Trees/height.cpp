@@ -45,6 +45,19 @@ Node* buildTree(vector<int> preorder)
     int rightHei = height(root->right);
     return max(leftHei, rightHei) + 1;
  }
+
+ int count(Node* root)
+ {
+    if (root == NULL)
+    {
+        return 0;
+    }
+
+    int leftCount = count(root->left);
+    int rightCount = count(root->right);
+
+    return leftCount+rightCount+1;
+ }
     
 
 int main()
@@ -53,7 +66,8 @@ int main()
 
     Node* root =  buildTree(preorder);
 
-    cout <<height(root) << endl;
+    cout << "height : " << height(root) << endl;
+    cout << "count  : " << count(root) << endl;
 
  
     return 0;

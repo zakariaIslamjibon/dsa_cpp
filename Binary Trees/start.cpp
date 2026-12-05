@@ -31,7 +31,19 @@ Node* buildTree(vector<int> preorder)
     root->left = buildTree (preorder);
     root->right = buildTree (preorder);
     return root;
+
 }
+
+    void display(Node* root)
+    {
+        if (root == NULL)
+        {
+            return;
+        }
+        cout << root->data << endl;
+        display(root->left);
+        display(root->right);
+    }
 
 int main()
 {
@@ -39,10 +51,6 @@ int main()
 
     Node* root =  buildTree(preorder);
 
-    cout << root->data<< endl;
-    cout << root->left->data<< endl;
-    cout << root->right->data<< endl;
-
-    cout << root->right->left->data<< endl;
+    display(root);
     return 0;
 }

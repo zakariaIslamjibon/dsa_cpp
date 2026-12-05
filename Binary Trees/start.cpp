@@ -56,6 +56,17 @@ Node* buildTree(vector<int> preorder)
         inOrder(root->right);
     }
 
+    void postOrder(Node* root)
+    {
+        if (root == NULL)
+        {
+            return;
+        }
+        postOrder(root->left);
+        postOrder(root->right);
+        cout << root->data << endl;
+    }
+
     
 
 int main()
@@ -65,6 +76,12 @@ int main()
     Node* root =  buildTree(preorder);
 
     display(root);
+    cout << endl;
+
     inOrder(root);
+    cout << endl;
+
+    postOrder(root);
+    cout << endl;
     return 0;
 }

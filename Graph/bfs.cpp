@@ -25,7 +25,7 @@ class Graph
         l[v].push_back(u);
     }
 
-    void Bfs()
+    void bfs()
     {
         queue<int> q;
         vector<bool> vis(v, false);
@@ -33,7 +33,7 @@ class Graph
         q.push(0);
         vis[0] = true;
 
-        while(q.size() > 0)
+        while (q.size() > 0)
         {
             int u = q.front();
             q.pop();
@@ -64,7 +64,7 @@ int main()
     g.addEdge(2,3);
     g.addEdge(2,4);
 
-    g.Bfs();
+    g.bfs();
 
     return 0;
 }
